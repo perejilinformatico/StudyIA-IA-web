@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+.box-ia {
+    width: 154px;
+    height: 154px;
+    background-color: #D84040;
+    border-radius: 30px;
+    position: relative;
+  }
+
+  .eye {
+    width: 65px;
+    height: 60px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    position: relative;
+    top: 15px;
+  }
+  
+  .pupil {
+    width: 20px;
+    height: 20px;
+    background-color: #000000;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 100;
+    transform: translate(-50%, -50%);
+  }
+  
+  .mouth {
+    width: 56px;
+    height: 18px;
+    background-color: #000000;
+    border-radius: 999px;
+    position: absolute;
+    top: 62%;
+    left: 50%;
+    z-index: 100;
+    transform: translate(-50%, -50%);
+    transform-origin: center;
+    animation: none;
+  }
+
+  .mouth-speaking {
+    animation: talk-mouth 260ms ease-in-out infinite;
+  }
+
+  @keyframes talk-mouth {
+    0%,
+    100% {
+      height: 12px;
+      width: 50px;
+    }
+
+    50% {
+      height: 34px;
+      width: 42px;
+      border-radius: 45%;
+    }
+  }
+  
