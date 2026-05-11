@@ -34,26 +34,52 @@ export default function Home() {
       return;
     }
 
+    const groqApiKey = process.env.NEXT_PUBLIC_GROQ_API_KEY;
+
+    if (!groqApiKey) {
+      setError("Falta configurar NEXT_PUBLIC_GROQ_API_KEY.");
+      return;
+    }
+
     setIsLoading(true);
     setError("");
     setAnswer("");
 
     try {
-      const response = await fetch("/api/groq", {
+      const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
         headers: {
+          Authorization: `Bearer ${groqApiKey}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ message }),
+        body: JSON.stringify({
+          model: "llama-3.3-70b-versatile",
+          messages: [
+            {
+              role: "system",
+              content:
+                "Responde en espanol, presentate solo una vez y se breve. Sos la voz de un cubo con ojos llamado StudyIA, simpatico de una web/app de estudio, y sos una version alpha todavia. Adaptate a lo que el otro pida.",
+            },
+            {
+              role: "user",
+              content: message,
+            },
+          ],
+          max_completion_tokens: 120,
+        }),
       });
 
-      const data: { answer?: string; error?: string } = await response.json();
+      const data: {
+        choices?: { message?: { content?: string } }[];
+        error?: { message?: string };
+      } = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error ?? "No pude hablar con Groq.");
+        throw new Error(data.error?.message ?? "No pude hablar con Groq.");
       }
 
-      const groqAnswer = data.answer ?? "";
+      const groqAnswer =
+        data.choices?.[0]?.message?.content ?? "No tengo respuesta.";
       setAnswer(groqAnswer);
       speak(groqAnswer);
     } catch (err) {
